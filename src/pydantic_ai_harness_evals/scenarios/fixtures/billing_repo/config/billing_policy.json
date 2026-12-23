@@ -1,0 +1,6 @@
+{
+  "vat_rate": 0.21,
+  "cents_per_unit": 100,
+  "currency": "EUR",
+  "audit_template": "{\"currency\": \"EUR\", \"vat_rate\": 0.21}"
+}

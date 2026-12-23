@@ -1,0 +1,121 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-harness-evals"
+version = "0.1.0"
+description = "Reproducible, local-first evaluation suite for pydantic-ai harness capabilities."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Santiago Méndez", email = "sanjmen@gmail.com" }]
+keywords = [
+    "agents",
+    "agent-harness",
+    "benchmark",
+    "evaluation",
+    "logfire",
+    "opentelemetry",
+    "pydantic-ai",
+    "pydantic-ai-harness",
+    "pydantic-evals",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "logfire>=6.2.0",
+    "pydantic-ai-harness[repair-tool-arguments]>=0.82.0",
+    "pydantic-ai-slim[openai]>=2.82.0",
+    "pydantic-evals>=2.82.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sanjmen/pydantic-ai-harness-evals"
+Repository = "https://github.com/sanjmen/pydantic-ai-harness-evals"
+Issues = "https://github.com/sanjmen/pydantic-ai-harness-evals/issues"
+
+[project.scripts]
+harness-evals = "pydantic_ai_harness_evals.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+]
+lint = [
+    "pyright>=1.1.390",
+    "ruff>=0.9.0",
+]
+
+[tool.hatch.build]
+artifacts = [
+    "src/pydantic_ai_harness_evals/scenarios/fixtures/billing_repo/.env.example",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_ai_harness_evals"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "UP",
+    "C90",
+    "PL",
+    "ARG",
+    "SIM",
+    "RET",
+    "PIE",
+    "ERA",
+    "RUF",
+    "PTH",
+    "TID",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 6
+max-branches = 10
+max-returns = 5
+max-statements = 45
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest_tmp"
+
+[tool.coverage.run]
+source = ["pydantic_ai_harness_evals"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true

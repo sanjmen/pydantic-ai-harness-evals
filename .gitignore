@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+!.env.example
+.logfire/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.coverage
+.tmp/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+.DS_Store
